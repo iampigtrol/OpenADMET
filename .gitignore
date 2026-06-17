@@ -1,0 +1,60 @@
+# ───────────────────────────────────────────────
+#  OpenADMET — .gitignore
+# ───────────────────────────────────────────────
+
+# === Archives & brouillons ===
+.archive/
+
+# === Données (utiliser Git LFS ou DVC pour le versionnement) ===
+data/raw/*.csv
+data/predictions/*.csv
+
+# === Modèles sérialisés ===
+models/**/*.pkl
+models/**/*.pt
+models/**/*.pth
+*.pkl
+
+# === Logs de training CatBoost / TF ===
+**/catboost_info/
+*.tfevents.*
+*.tsv
+
+# === Jupyter ===
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# === Python ===
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# === Environnements virtuels ===
+.venv/
+venv/
+env/
+.conda/
+
+# === IDEs & Outils locaux ===
+.ropeproject/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# === Credentials & secrets ===
+.env
+*.key
+*.pem
+secrets/
+
+# === Optuna DB locale ===
+*.db
+optuna.db

@@ -1,0 +1,21 @@
+name: openadmet
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - rdkit
+  - numpy
+  - pandas
+  - scikit-learn
+  - jupyterlab
+  - pip:
+      - torch>=2.0
+      - torch-geometric
+      - xgboost
+      - lightgbm
+      - catboost
+      - optuna
+      - black
+      - isort
