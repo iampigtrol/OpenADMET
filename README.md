@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧪 OpenADMET
+# OpenADMET
 
 **Molecular Property Prediction with GNNs, Gradient Boosting & Bayesian Optimisation**
 
@@ -13,7 +13,7 @@
 
 ---
 
-## 📖 Overview
+## Overview
 
 **OpenADMET** is a cheminformatics pipeline for predicting **ADMET** (Absorption, Distribution,
 Metabolism, Excretion, Toxicity) molecular properties from chemical structures.
@@ -30,7 +30,7 @@ Molecular features are computed with **RDKit** (Morgan fingerprints, physicochem
 
 ---
 
-## 🗂️ Repository Structure
+## Repository Structure
 
 ```
 OpenADMET/
@@ -67,7 +67,7 @@ OpenADMET/
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 
 | Layer | Library |
 |---|---|
@@ -80,11 +80,11 @@ OpenADMET/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<your-username>/OpenADMET.git
+git clone https://github.com/iampigtrol/OpenADMET.git
 cd OpenADMET
 ```
 
@@ -104,7 +104,7 @@ data/raw/expansion_data_train.csv
 data/raw/expansion_data_test_blinded.csv
 ```
 
-> ⚠️ Raw data and model artefacts are excluded from version control (`.gitignore`).
+> Raw data and model artefacts are excluded from version control (`.gitignore`).
 > Use [DVC](https://dvc.org/) or [Git LFS](https://git-lfs.com/) for large-file tracking.
 
 ### 4. Run the notebooks in order
@@ -127,19 +127,19 @@ df_train = pd.read_csv(DATA_DIR / "expansion_data_train.csv")
 
 ---
 
-## 📊 Results Summary
+## Results Summary
 
-| Model | RMSE (Binding) | RMSE (Clearance) | Notes |
+| Model | RMSE (LogD) | Spearman (LogD) | Notes |
 |---|---|---|---|
 | Baseline GB | — | — | Default hyperparameters |
-| Tuned GB (Optuna) | — | — | 100-trial Bayesian HPO |
+| Tuned GB (Optuna) | 0.483 | 0.902 | 100-trial Bayesian HPO — best model |
 | GNN v1 | — | — | GCN, 3 layers, global mean pool |
 | GNN v2 | — | — | Improved architecture |
-| Voting Ensemble | — | — | Best single submission |
+| Voting Ensemble | — | — | Multi-task across 9 ADMET targets |
 
 ---
 
-## 🔬 Experiment Tracking
+## Experiment Tracking
 
 Hyperparameter search is managed by **Optuna**. Each study is persisted as a `.pkl`
 artefact under `models/optuna/`. To inspect a study:
@@ -152,12 +152,12 @@ with open("models/optuna/best_params_optuna.pkl", "rb") as f:
 print(params)
 ```
 
-> For experiment logging at scale, consider integrating [MLflow](https://mlflow.org/)
-> or [Weights & Biases](https://wandb.ai/).
+For experiment logging at scale, consider integrating [MLflow](https://mlflow.org/)
+or [Weights & Biases](https://wandb.ai/).
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repo
 2. Create a feature branch (`git checkout -b feat/scaffold-split`)
@@ -166,6 +166,6 @@ print(params)
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
